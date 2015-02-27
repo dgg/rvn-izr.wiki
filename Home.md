@@ -4,4 +4,4 @@ _rvn-izr_ is a set of utilities, better practices and patterns that I found usef
 
 #Features
 
-* [[Index Management|index_management]]
+* [[Index Management|Index-Management]]
