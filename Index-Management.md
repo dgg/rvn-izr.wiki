@@ -32,6 +32,34 @@ public class Transformer_MyDb : AbstractTransformerCreationTask<Exception>
 }
 ```
 
-## Create indexes
+## Create database-specific indexes
+
+For the creation of indexes, the ```Indexes``` generator can be used to build the catalog that will be passed to the RavenDB API.
+
+The generation process begins by selecting where to scan for index (or transformer) definitions. For such purpose we can use several methods:
+
+* ```.ContainedIn()``` scan the definitions contained in the specified assemblies
+* ```.ContainedBesides()``` scan the definitions contained in the assemblies in which the specified types are defined
+
+The generation process ends by specifying a database name. For an index (or transformer) to be included in the generation, the name of the database needs to match the value specified in the ```CreatedInAttribute``` (a corollary of this is that the artifact has to be decorated with the attribute):
+
+* ```.For()``` returns a catalog, ready to be used by RavenDB with 
+* ```.Select()``` returns a collection of types, which can be further manipulated and passed onto the RavenDB API
+
+A common usage would be:
+
+```csharp
+string aDatabase = "a_database";
+
+IDocumentStore initializedStore = new DocumentStore()
+{
+	DefaultDatabase = aDatabase
+};
+
+ExportProvider export = Indexes.ContainedBesides(typeof(IndexesTester))
+	.For(aDatabase);
+
+IndexCreation.CreateIndexes(export, initializedStore);
+```
 
 ## Assert index definitions
