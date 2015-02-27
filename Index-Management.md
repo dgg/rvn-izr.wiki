@@ -63,3 +63,15 @@ IndexCreation.CreateIndexes(export, initializedStore);
 ```
 
 ## Assert index definitions
+
+It is a good idea that whenever automation is used to generate the indexes, some tests are in place to check that such automation will do what is expected and prevent ugly surprises after deployment. For example, it might be a good idea to check which index (and transformer) definitions are decorated (or not) with the attribute.
+
+For such purpose the ```Indexes``` generator can return the list of indexes (and transformers) that are not decorated with ```CreateInAttribute```:
+
+```csharp
+var notDecoratedIndexes = Indexes.ContainedBesides(typeof(IndexesTester))
+	.NotDecorated();
+
+// using NUnit assertions
+Assert.That(notDecoratedIndexes, Is.Empty);
+```
